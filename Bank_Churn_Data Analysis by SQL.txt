@@ -1,0 +1,316 @@
+1. Display all records from the table
+select * from bank_churn_data;
+
+2. Display only Clientnum and Gender
+select clientnum,gender from bank_churn_data;
+
+3. Show unique card categories 
+ select distinct CardCategory from bank_churn_data;
+
+4. Show unique education levels
+select distinct educationlevel from bank_churn_data;
+
+5. Find the total number of customers
+select count(*) from bank_churn_data;
+
+6. Display customers whose gender is Female
+select *from  bank_churn_data where Gender ='F';
+
+7. Display customers whose gender is Male
+select * from bank_churn_data where gender ='m';
+
+8. Find customers with card category blue 
+select * from bank_churn_data where CardCategory ='blue';
+
+9. Find customers with card category &Silver 
+ select *from bank_churn_data where CardCategory = 'silver';
+
+10. Display customers whose balance is greater than 5000 
+select*from bank_churn_data where balance>50000;
+
+11. Display customers whose credit limit is less than 10000
+select*from bank_churn_data  where creditlimit<10000; 
+
+12. Find customers aged above 50
+select * from bank_churn_data where customerage>50;
+
+13. Find customers aged below 30
+select *from bank_churn_data  where customerage<30;
+
+14. Display customers whose marital status is Married
+select*from bank_churn_data where maritalstatus='married';
+
+15. Display customers whose income category is Less than $40K 
+select*from bank_churn_data where income ='less than $40k';
+
+16. Find customers whose utilization ratio is greater than 0.5
+select*from bank_churn_data where utilizationratio>0.5;
+
+17. Display the first 20 records 
+select *from bank_churn_data limit 20;
+
+18. Display the last 20 records based on Clientnum
+ select clientnum from bank_churn_data  order by clientnum desc limit 20 ;
+
+19. Find customers with dependent count equal to 3
+select * from bank_churn_data where dependentcount=3;
+
+20. Show customers whose months on book exceed 40
+ select*from bank_churn_data where monthsonbook>40;
+
+21. Find customers whose balance is zero
+select*from bank_churn_data where balance =0;
+
+22. Find customers whose balance is not zero
+select*from bank_churn_data where balance <>0;
+
+23. Display customers whose education level is Graduate
+select *from bank_churn_data where educationlevel ='graduate';
+
+24. Show customers whose education level is Doctorate
+select *from bank_churn_data where educationlevel ='doctorate';
+
+25. Count total attrited customers
+ select count(*) from bank_churn_data where churn ='attrited Customer';
+
+26. Find female customers aged above 40
+ select * from bank_churn_data where gender='F' and customerage>40;
+
+27. Find male customers with balance above 10000
+select * from bank_churn_data where gender='M' and balance>10000;
+
+28. Find customers whose age is between 30 and 50
+ select * from bank_churn_data where customerage between 30 and 50;
+
+29. Find customers whose balance is between 5000 and 15000 
+ select * from bank_churn_data where balance between 5000 and 15000;
+
+30. Display customers whose dependent count is between 2 and 4
+ select*from bank_churn_data where dependentcount between 2 and 4;
+
+31. Find customers whose card category is Blue or Silver 
+select*from bank_churn_data  where CardCategory in('blue','silver');
+
+32. Find customers whose education level is Graduate or Post-Graduate 
+select*from bank_churn_data where educationlevel in( 'graduate' , 'post_graduate');
+
+33. Find customers whose marital status is Married and balance above 10000
+select*from bank_churn_data where maritalstatus ='married' and balance>10000;
+
+34. Find customers whose gender is Female and age below 35
+select*from bank_churn_data where gender ='F' and customerage < 35;
+
+35. Find customers whose income is greater than $80K 
+select*from bank_churn_data where income ='greater than $80K';
+
+36. Find customers whose months on book are between 30 and 50
+select*from bank_churn_data where monthsonbook between 30 and 50;
+
+37. Display customers whose utilization ratio is between 0.2 and 0.8.
+select*from bank_churn_data where utilizationratio between 0.2 and 0.8;
+
+38. Find customers with age 40, 45, or 50 
+ select*from bank_churn_data where customerage in(40,45,50);
+
+39. Display customers whose card category is not Blue 
+select * from bank_churn_data where CardCategory<>'blue';
+
+40. Find customers who are attrited and female 
+select*from bank_churn_data where churn ='attrited customer' and gender='F';
+
+41. Find customers who are existing customers and married 
+select*from bank_churn_data where churn = 'existingcustomer' and maritalstatus = 'Married';
+
+42. Display customers whose balance exceeds credit limit
+ select * from bank_churn_data where balance > creditlimit;
+
+43. Find customers whose balance is less than 20% of credit limit
+select * from bank_churn_data where balance < creditlimit * 0.20;
+
+44. Display customers with utilization ratio above 0.75 and balance above 5000
+select * from bank_churn_data where utilizationratio > 0.75 and balance >5000;
+
+45. Find customers whose age is not between 30 and 50
+select*from bank_churn_data where customerage not between 30 and 50;
+
+46. Display customers ordered by age ascending
+select customerage from bank_churn_data order by customerage asc;
+
+47. Display customers ordered by age descending 
+ select*from bank_churn_data order by customerage desc;
+
+48. Show top 10 customers with highest balance
+ select*from bank_churn_data order by balance desc limit 10;
+
+49. Show top 5 customers with lowest balance
+select*from bank_churn_data order by balance asc limit 5;
+
+50. Display top 15 customers with highest credit limit
+select*from bank_churn_data order by creditlimit  desc limit 15;
+
+
+51. Show customers sorted by months on book descending
+select*from bank_churn_data order by Monthsonbook desc;
+
+52. Display top 20 utilization ratios
+select*from bank_churn_data order by utilizationratio desc limit 20;
+
+53. Find the oldest customer 
+select * from bank_churn_data order by CustomerAge desc limit 1;
+
+54. Find the youngest customer
+select * from bank_churn_data order by CustomerAge asc limit 1;
+
+55. Display top 10 customers with highest balance and utilization ratio
+ select balance,utilizationratio from bank_churn_data order by balance desc limit 10 and order by utilizationratio desc limit 10;
+
+56. Find the maximum balance 
+ select max(balance)from bank_churn_data;
+
+57. Find the minimum balance
+ select min(balance)from bank_churn_data;
+
+58. Find the average balance
+ select avg(balance)from bank_churn_data;
+
+59. Find the total balance
+select sum(balance)from bank_churn_data;
+
+60. Find the maximum credit limit 
+ select max(creditlimit)from bank_churn_data;
+
+61. Find the minimum credit limit 
+select min(creditlimit)from bank_churn_data;
+
+62. Find the average credit limit
+select avg(creditlimit)from bank_churn_data;
+
+63. Find the average customer age
+select avg(customerage)from bank_churn_data;
+
+64. Find the total number of attrited customers
+ select count(*) from bank_churn_data;
+
+65. Find the total number of existing customers 
+ select count(*) from bank_churn_data  where churn ='Existing customer';
+
+66. Find the average utilization ratio 
+select avg(utilizationratio)from bank_churn_data;
+
+67. Find the highest utilization ratio 
+ select max(utilizationratio)from bank_churn_data;
+
+68. Find the lowest utilization ratio
+select min(utilizationratio)from bank_churn_data;
+
+69. Find total dependents across all customers 
+ select sum(dependentcount) from bank_churn_data;  
+
+70. Find average months on book 
+select avg(monthsonbook) from bank_churn_data; 
+
+71. Count customers by gender
+ select count(gender) from bank_churn_data;
+
+72. Count customers by card category
+select count(CardCategory) from bank_churn_data;
+
+73. Count customers by marital status
+select count(maritalstatus) from bank_churn_data;
+
+74. Count customers by education level
+select count(educationlevel) from bank_churn_data;
+
+75. Find average balance by gender 
+ select avg(balance),gender from bank_churn_data group by gender;
+
+76. Find average balance by card category
+select avg(balance),CardCategory from bank_churn_data group by CardCategory;
+
+77. Find average credit limit by card category 
+ select avg(creditlimit),CardCategory from bank_churn_data group by CardCategory;
+
+78. Find maximum balance for each card category
+ select max(balance) ,CardCategory from bank_churn_data group by CardCategory;
+
+79. Find minimum balance for each card category
+select min(balance),CardCategory from bank_churn_data group by CardCategory;
+
+80. Find total balance by marital status
+select sum(balance),maritalstatus from bank_churn_data group by maritalstatus;
+
+81. Count attrited customers by gender
+ select count(*),gender from bank_churn_data group by gender;
+
+82. Count customers by income category
+ select count(*),income, from bank_churn_data group by income;
+
+83. Find average age by education level
+select avg(customerage),educationlevel from bank_churn_data group by educationlevel;
+
+84. Find average utilization ratio by card category
+select avg(utilizationratio),CardCategory from bank_churn_data group by CardCategory;
+
+85. Find average months on book by churn status
+ select avg(monthsonbook),churn from bank_churn_data group by churn;
+
+86. Display card categories having more than 100 customers
+ select count(*),CardCategory from bank_churn_data group by CardCategory having count(*)>100;
+
+87. Display education levels having more than 50 customers
+select educationlevel,count(churn) from bank_churn_data group by educationlevel having count(churn)>50;
+
+88. Show genders whose average balance exceeds 5000
+ select gender,avg(balance) from bank_churn_data group by gender having avg(balance)>5000;
+
+89. Show marital statuses with total balance above 1,000,000 
+ select maritalstatus,sum(balance) from bank_churn_data group by maritalstatus having sum(balance)>100000;
+
+90. Display card categories with average credit limit above 15000
+ select CardCategory,avg(creditlimit) from bank_churn_data group by CardCategory having avg(creditlimit)>15000;
+
+91. Show income groups having more than 100 customers 
+select income,count(churn) from bank_churn_data group by income having count(churn)>100;
+
+92. Display churn categories whose average age exceeds 45
+ select churn,avg(customerage) from bank_churn_data group by churn having avg(customerage)>45 ;
+
+93. ind customers whose balance is greater than the overall average balance
+ select * from bank_churn_data where balance > (select avg(balance) from bank_churn_data);
+
+94. Find customers whose credit limit is higher than the overall average credit limit 
+ select * from bank_churn_data where creditlimit >(select avg(creditlimit) from bank_churn_data);
+
+95. Find the second highest balance 
+select max(balance) from bank_churn_data where balance <(select max(balance) from bank_churn_data);
+
+96. Find the third highest credit limit
+select max(creditlimit) from bank_churn_data where creditlimit< (select max(creditlimit) from bank_churn_data where creditlimit<(select max(creditlimit) from bank_churn_data));
+
+97. Find customers having the highest balance in each card category 
+SELECT CardCategory, MAX(balance) as highest_balance FROM bank_churn_data GROUP BY CardCategory;
+
+98. Find customers whose utilization ratio is above the average utilization ratio of their
+card category 
+select * from bank_churn_data b where utilizationRatio > (select avg (utilizationRatio) from bank_churn where  CardCategory =b.CardCategory);
+
+99. Rank customers based on balance using window functions 
+ SELECT balance,churn, RANK() OVER (ORDER BY Balance DESC) from bank_churn_data;
+
+100. Find the top 5 customers by balance within each card category using ROW_NUMBER()
+SELECT *
+FROM (
+    SELECT 
+    Balance,
+    CardCategory,
+    
+    ROW_NUMBER() OVER (
+        PARTITION BY CardCategory
+        ORDER BY Balance DESC
+    ) AS rn
+    FROM bank_churn_data
+) AS ranked
+WHERE rn <= 5;
+
+
+
